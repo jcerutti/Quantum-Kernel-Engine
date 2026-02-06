@@ -163,9 +163,5 @@ This engine is hardware-agnostic by design.
 Real hardware execution requires the corresponding adapter
 and valid provider credentials.
 
-🧠 Philosophy
-
-One execution engine, many quantum machines.
-
 To support the project <3
 https://www.paypal.me/jcerutti24
