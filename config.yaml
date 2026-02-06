@@ -1,0 +1,44 @@
+# =============================
+# Hardware / QPU selection
+# =============================
+hardware:
+  provider: sim          # sim | ibm | rigetti | ionq
+  backend: null          # ibm_brisbane | Aspen-M-3 | ionq.qpu
+  api_key: null          # solo para IonQ (optional if you use env Vars)
+
+# =============================
+# Simulator configuration
+# =============================
+simulator:
+  type: density          # state | density
+  shots: 1024
+  noise: 0.03
+
+# =============================
+# Execution control
+# =============================
+execution:
+  pulse: false           # SIM ONLY or Custom Hardware
+  feedback: true
+  timing: true
+  step_delay_ms: 500
+
+# =============================
+# Error correction
+# =============================
+error_correction:
+  enabled: true
+  threshold: 0.15
+
+# =============================
+# Visualization
+# =============================
+visualization:
+  live_state: true
+  refresh_ms: 200
+
+# =============================
+# Debug / Dev
+# =============================
+debug:
+  ascii_timeline: true

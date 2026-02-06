@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Quantum Kernel UI</title>
+  <style>
+    body { font-family: monospace; background: #111; color: #0f0; }
+    #log { white-space: pre; }
+  </style>
+</head>
+<body>
+<h2>Quantum Kernel – Live Timeline</h2>
+<div id="log"></div>
+
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+<script>
+  const socket = io();
+  const log = document.getElementById("log");
+
+  socket.on("kernel_event", (e) => {
+    log.textContent += JSON.stringify(e) + "\n";
+  });
+</script>
+</body>
+</html>

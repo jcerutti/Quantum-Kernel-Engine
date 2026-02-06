@@ -1,0 +1,15 @@
+pyyaml
+numpy
+
+# Web UI
+flask
+
+# IBM Qiskit
+qiskit
+qiskit-aer
+
+# Rigetti
+pyquil
+
+# IonQ
+requests

@@ -1,0 +1,137 @@
+# Quantum Kernel Engine — Adapter Guide
+
+This guide explains how to implement a **QPU adapter**
+for real quantum hardware or custom simulators.
+
+---
+
+## Adapter Philosophy
+
+Adapters:
+- Translate kernel instructions to hardware actions
+- Enforce backend constraints
+- Are the ONLY hardware-aware layer
+
+---
+
+## Required Interface
+
+All adapters must implement:
+
+```python
+class QPUInterface:
+    def create_circuit(self, qubits: int, cbits: int): ...
+    def apply_gate(self, gate: str, targets: list[int]): ...
+    def run(self) -> dict: ...
+
+Minimal Adapter Skeleton
+
+from hardware.QPUInterface import QPUInterface
+
+class QPU_MyHardware(QPUInterface):
+    def create_circuit(self, qubits, cbits):
+        pass
+
+    def apply_gate(self, gate, targets):
+        pass
+
+    def run(self):
+        return {}
+
+Gate Handling
+
+Adapters must:
+
+    Accept mapped gates only
+
+    Validate gate support
+
+    Raise errors for unsupported operations
+
+if gate not in self.supported_gates:
+    raise RuntimeError("Gate not supported")
+
+Measurement Semantics
+
+The run() method must:
+
+    Execute the circuit
+
+    Return classical results
+
+Example:
+
+{"00": 512, "11": 512}
+
+Pulse Support (Optional)
+
+If pulse-level execution is supported:
+
+    Adapter may expose pulse backend
+
+    Pulse timing is backend-defined
+
+Pulse adapters live in:
+
+hardware/pulse/
+
+Error Correction Support
+
+Adapters should declare:
+
+    Native EC support
+
+    Mitigation-only support
+
+    No support
+
+The executor will adapt behavior accordingly.
+Examples
+IBM Adapter
+
+    Uses Qiskit Runtime
+
+    Supports gates + OpenPulse
+
+Rigetti Adapter
+
+    Uses pyQuil
+
+    Gate-level execution
+
+IonQ Adapter
+
+    Uses REST API
+
+    No pulse support
+
+Capability Discovery (Planned)
+
+Future adapters should expose:
+
+get_capabilities()
+
+Returning:
+
+    Supported gates
+
+    Qubit limits
+
+    Pulse support
+
+    Measurement types
+
+Adapter Checklist
+
+✅ Implements QPUInterface
+✅ Validates gates
+✅ Returns results
+✅ Handles errors gracefully
+✅ Does not touch core logic
+Final Rule
+
+    If you need to change core code to support hardware,
+    the adapter is wrong.
+
+Adapters adapt.
+Core stays clean.
