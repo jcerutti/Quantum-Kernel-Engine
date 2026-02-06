@@ -34,24 +34,6 @@ This is a runtime / execution layer, not a framework tied to a single provider.
 
 ✔ Pluggable hardware adapters
 
-🧠 Architecture Overview
-Job
- ↓
-QuantumKernel
- ↓
-QuantumScheduler
- ↓
-CircuitExecutor
- ↓
-GateDispatcher ──► GateMapper
- │
- ├─ Gate execution
- ├─ Pulse execution
- └─ Measurement + feedback
- ↓
-QPU Adapter (Simulator / Real Hardware)
-
-
 Each layer is replaceable and provider-agnostic.
 
 🔌 Supported Backends
