@@ -14,10 +14,15 @@ from hardware.PulseSimulator import PulseSimulator
 
 from hybrid.ClassicalBridge import ClassicalBridge
 from error.ErrorCorrection import ErrorCorrection
+
 from visualization.LiveStateViewer import LiveStateViewer
 from visualization.AsciiTimelineViewer import AsciiTimelineViewer
 from visualization.WebEventEmitter import WebEventEmitter
 from web.app import start_web
+
+# ML (opcional)
+from ml.FeedbackPolicy import FeedbackPolicy
+from ml.ErrorMitigationModel import ErrorMitigationModel
 
 # -----------------------------
 # Load config
@@ -59,13 +64,28 @@ else:
     raise ValueError(f"Unknown hardware provider: {provider}")
 
 # -----------------------------
+# ML policies (opcional)
+# -----------------------------
+ml_enabled = cfg.get("ml", {}).get("enabled", False)
+
+ml_feedback_policy = FeedbackPolicy() if ml_enabled else None
+ml_error_policy = ErrorMitigationModel() if ml_enabled else None
+
+# -----------------------------
 # Optional subsystems
 # -----------------------------
 pulse = PulseSimulator() if cfg["execution"]["pulse"] else None
-bridge = ClassicalBridge() if cfg["execution"]["feedback"] else None
-viewer = LiveStateViewer() if cfg["visualization"]["live_state"] else None
-ec = ErrorCorrection(cfg["error_correction"]["threshold"]) \
-     if cfg["error_correction"]["enabled"] else None
+
+bridge = ClassicalBridge(ml_feedback_policy) \
+    if cfg["execution"]["feedback"] else None
+
+viewer = LiveStateViewer() \
+    if cfg["visualization"]["live_state"] else None
+
+ec = ErrorCorrection(
+    cfg["error_correction"]["threshold"],
+    ml_error_policy
+) if cfg["error_correction"]["enabled"] else None
 
 ascii_viewer = AsciiTimelineViewer(
     step_delay_ms=cfg["execution"]["step_delay_ms"]
@@ -105,7 +125,10 @@ executor = CircuitExecutor(
     web_emitter=web_emitter
 )
 
-kernel = QuantumKernel(QuantumScheduler(), executor)
+kernel = QuantumKernel(
+    QuantumScheduler(),
+    executor
+)
 
 # -----------------------------
 # Job definition

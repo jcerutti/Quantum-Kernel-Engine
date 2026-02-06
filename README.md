@@ -144,6 +144,33 @@ Visualization options
 
 No code changes required.
 
+## 🤖 Machine Learning Integration (Optional)
+
+The engine supports optional **machine learning / heuristic policies**
+for adaptive quantum execution.
+
+ML is treated as a **decision plugin**, not part of the core runtime.
+
+### Supported ML Use Cases
+
+- Gate optimization
+- Error mitigation
+- Classical feedback control
+
+### Design Principles
+
+- ML is optional
+- Kernel remains ML-agnostic
+- Policies are pluggable
+- Heuristics and ML share the same interface
+
+### Example: Feedback Policy
+
+```python
+from ml.FeedbackPolicy import FeedbackPolicy
+bridge = ClassicalBridge(FeedbackPolicy())```
+
+
 🔥 Roadmap
 
 Automatic gate capability discovery per backend
