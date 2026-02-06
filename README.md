@@ -148,12 +148,12 @@ ML is treated as a **decision plugin**, not part of the core runtime.
 
 ### Example: Feedback Policy
 
-```python
+python
 from ml.FeedbackPolicy import FeedbackPolicy
-bridge = ClassicalBridge(FeedbackPolicy())```
+bridge = ClassicalBridge(FeedbackPolicy())
 
 
-🔥 Roadmap
+Roadmap
 
 Automatic gate capability discovery per backend
 
